@@ -1,13 +1,15 @@
 import Header from "./Header";
 import { Outlet } from "react-router-dom";
+import { Suspense } from "react";
+import Loader from "./Loader";
 
 function Layout() {
   return (
     <>
       <Header />
-      <main className="p-6 max-w-7xl mx-auto">
-        <Outlet />
-      </main>
+<Suspense fallback={<Loader />}>
+  <Outlet />
+</Suspense>
     </>
   );
 }

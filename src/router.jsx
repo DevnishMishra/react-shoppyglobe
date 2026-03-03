@@ -1,9 +1,11 @@
 import { createBrowserRouter } from "react-router-dom";
-import Home from "./pages/Home";
-import Cart from "./pages/Cart";
-import ProductDetail from "./pages/ProductDetail";
-import Checkout from "./pages/Checkout";
-import NotFound from "./pages/NotFound";
+import { lazy } from "react";
+
+const Home = lazy(() => import("./pages/Home"));
+const Cart = lazy(() => import("./pages/Cart"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 import Layout from "./components/Layout";
 
 const router = createBrowserRouter([
