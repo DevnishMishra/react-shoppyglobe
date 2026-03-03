@@ -5,15 +5,13 @@ import {
   decreaseQty
 } from "../features/cart/cartSlice";
 import { Link } from "react-router-dom";
+import { selectCartTotal } from "../features/cart/cartSelectors";
 
 function Cart() {
   const { items } = useSelector((state) => state.cart);
   const dispatch = useDispatch();
 
-  const total = items.reduce(
-    (acc, item) => acc + item.price * item.quantity,
-    0
-  );
+  const total = useSelector(selectCartTotal);
 
   if (!items.length)
   return (
