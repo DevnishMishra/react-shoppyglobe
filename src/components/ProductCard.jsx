@@ -7,7 +7,7 @@ function ProductCard({ product }) {
   const dispatch = useDispatch();
 
   return (
-    <div className="border rounded-xl shadow hover:shadow-lg p-4 transition">
+    <div className="border rounded-xl shadow hover:shadow-lg hover:scale-105 p-4 transition duration-300">
       <img src={product.thumbnail} className="h-40 mx-auto object-contain" />
 
       <h2 className="font-semibold mt-3 line-clamp-1">{product.title}</h2>
@@ -23,7 +23,7 @@ function ProductCard({ product }) {
 
         <button
           onClick={() => dispatch(addToCart(product))}
-          className="bg-blue-600 text-white px-3 py-1 rounded"
+          className="bg-blue-600 hover:bg-blue-700 transition text-white px-3 py-1 rounded"
         >
           Add
         </button>
