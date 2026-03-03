@@ -8,15 +8,22 @@ function Home() {
   const [products, setProducts] = useState([]);
   const dispatch = useDispatch();
   const searchTerm = useSelector((state) => state.cart.searchTerm);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    async function fetchProducts() {
-      const res = await axios.get("https://dummyjson.com/products");
-      setProducts(res.data.products);
+    useEffect(() => {
+      async function fetchProducts() {
+       try {
+        const res = await axios.get("https://dummyjson.com/products");
+        setProducts(res.data.products);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
     }
-    fetchProducts();
-  }, []);
-
+  }
+  fetchProducts();
+}, []);
+   if (loading) return <Loader />;
   const filtered = products.filter((p) =>
     p.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
