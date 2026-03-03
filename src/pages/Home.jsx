@@ -11,6 +11,10 @@ function Home() {
   const searchTerm = useSelector((state) => state.cart.searchTerm);
   const [loading, setLoading] = useState(true);
   const [input, setInput] = useState("");
+  const[error,setError]=useState(null);
+    
+
+
     //Debounce logic
      useEffect(() => {
     const timer = setTimeout(() => {
@@ -21,20 +25,33 @@ function Home() {
   }, [input, dispatch]);
 
     //Fetch products
-    useEffect(() => {
-      async function fetchProducts() {
-       try {
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        setLoading(true);
+        setError(null);
+
         const res = await axios.get("https://dummyjson.com/products");
         setProducts(res.data.products);
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
+      } catch (err) {
+        setError("Failed to load products");
+      } finally {
+        setLoading(false);
+      }
     }
-  }
-  fetchProducts();
-}, []);
+
+    fetchProducts();
+  }, []);
+  //Loading and error states
    if (loading) return <Loader />;
+    //Error state
+      if (error)
+    return (
+      <div className="text-center mt-20">
+        <p className="text-red-600 text-lg">{error}</p>
+      </div>
+    );
+    //Filter products based on search term
   const filtered = products.filter((p) =>
     p.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
