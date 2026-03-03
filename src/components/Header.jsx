@@ -7,8 +7,8 @@ function Header() {
   const totalQty = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
-    <header className="bg-blue-600 text-white p-4 flex justify-between items-center">
-      <Link to="/" className="text-xl font-bold">ShoppyGlobe</Link>
+    <header className="bg-blue-600 text-white p-4 flex justify-between items-center sticky top-0 shadow-md z-50">
+      <Link to="/" className="text-xl font-bold hover:text-gray-200 transition">ShoppyGlobe</Link>
 
       <nav className="flex gap-6">
         <Link to="/">Home</Link>
