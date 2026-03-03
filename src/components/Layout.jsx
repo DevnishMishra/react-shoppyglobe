@@ -5,12 +5,20 @@ import Loader from "./Loader";
 
 function Layout() {
   return (
-    <>
+    <div className="flex flex-col min-h-screen">
+      {/* Header */}
       <Header />
-<Suspense fallback={<Loader />}>
-  <Outlet />
-</Suspense>
-    </>
+
+      {/* Main Content */}
+      <main className="flex-grow max-w-7xl mx-auto p-6 w-full">
+        <Suspense fallback={<Loader />}>
+          <Outlet />
+        </Suspense>
+      </main>
+
+      {/* Footer */}
+      <Footer />
+    </div>
   );
 }
 
