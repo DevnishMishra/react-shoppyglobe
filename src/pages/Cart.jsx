@@ -15,7 +15,18 @@ function Cart() {
     0
   );
 
-  if (!items.length) return <h2>Your cart is empty</h2>;
+  if (!items.length)
+  return (
+    <div className="text-center mt-20">
+      <h2 className="text-2xl font-semibold">Your Cart is Empty 🛒</h2>
+      <Link
+        to="/"
+        className="bg-blue-600 text-white px-6 py-2 rounded mt-6 inline-block"
+      >
+        Continue Shopping
+      </Link>
+    </div>
+  );
 
   return (
     <>
